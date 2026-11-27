@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UDAAN Practice Tests</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>UDAAN</h1>
+
+<h2>IIT Foundation Practice Test</h2>
+
+<hr>
+
+<a href="subjects.html">Subjects</a> |
+<a href="tests.html">Tests</a> |
+<a href="#" onclick="logout()">Logout</a>
+
+<hr>
+
+<p>Answer all questions and submit your test.</p>
+
+<form id="quiz">
+
+    <h3>1. What is 5 × 6?</h3>
+
+    <input type="radio" name="q1" value="a"> 25<br>
+    <input type="radio" name="q1" value="b"> 30<br>
+    <input type="radio" name="q1" value="c"> 35<br>
+
+    <h3>2. What is the SI unit of Force?</h3>
+
+    <input type="radio" name="q2" value="a"> Joule<br>
+    <input type="radio" name="q2" value="b"> Newton<br>
+    <input type="radio" name="q2" value="c"> Watt<br>
+
+    <h3>3. What is the chemical symbol of Oxygen?</h3>
+
+    <input type="radio" name="q3" value="a"> O<br>
+    <input type="radio" name="q3" value="b"> Ox<br>
+    <input type="radio" name="q3" value="c"> Oy<br>
+
+    <h3>4. Find the next number: 2, 4, 6, 8, ?</h3>
+
+    <input type="radio" name="q4" value="a"> 9<br>
+    <input type="radio" name="q4" value="b"> 10<br>
+    <input type="radio" name="q4" value="c"> 12<br>
+
+    <h3>5. Which is a prime number?</h3>
+
+    <input type="radio" name="q5" value="a"> 9<br>
+    <input type="radio" name="q5" value="b"> 15<br>
+    <input type="radio" name="q5" value="c"> 7<br>
+
+    <br>
+
+    <button type="submit">Submit Test</button>
+
+</form>
+
+<h2 id="result"></h2>
+
+<br>
+
+<a href="subjects.html">Back to Subjects</a>
+
+<script>
+
+if (localStorage.getItem("loggedIn") !== "true") {
+    window.location.href = "signin.html";
+}
+
+document.getElementById("quiz").onsubmit = function(event) {
+
+    event.preventDefault();
+
+    let answers = {
+        q1: "b",
+        q2: "b",
+        q3: "a",
+        q4: "b",
+        q5: "c"
+    };
+
+    let score = 0;
+
+    for (let q in answers) {
+
+        let selected = document.querySelector(
+            'input[name="' + q + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[q]) {
+            score++;
+        }
+
+    }
+
+    document.getElementById("result").innerHTML =
+        "Your Score: " + score + " / 5";
+
+};
+
+function logout() {
+
+    localStorage.removeItem("loggedIn");
+
+    window.location.href = "signin.html";
+
+}
+
+</script>
+
+</body>
+</html>

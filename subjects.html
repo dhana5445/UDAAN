@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UDAAN Subjects</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>UDAAN</h1>
+
+<h2>IIT Foundation Subjects</h2>
+
+<p>Welcome, <span id="student"></span>!</p>
+
+<hr>
+
+<a href="index.html">Home</a> |
+<a href="subjects.html">Subjects</a> |
+<a href="tests.html">Tests</a> |
+<a href="#" onclick="logout()">Logout</a>
+
+<hr>
+
+<h2>1. Mathematics</h2>
+
+<p>Basic Topics:</p>
+
+<ul>
+    <li>Number System</li>
+    <li>Algebra</li>
+    <li>Geometry</li>
+    <li>Basic Calculations</li>
+    <li>Percentage</li>
+</ul>
+
+<h2>2. Physics</h2>
+
+<p>Basic Topics:</p>
+
+<ul>
+    <li>Motion</li>
+    <li>Force</li>
+    <li>Work and Energy</li>
+    <li>Light</li>
+    <li>Sound</li>
+</ul>
+
+<h2>3. Chemistry</h2>
+
+<p>Basic Topics:</p>
+
+<ul>
+    <li>Atoms and Molecules</li>
+    <li>Elements</li>
+    <li>Acids and Bases</li>
+    <li>Periodic Table</li>
+    <li>Chemical Reactions</li>
+</ul>
+
+<h2>4. Logical Reasoning</h2>
+
+<p>Basic Topics:</p>
+
+<ul>
+    <li>Number Series</li>
+    <li>Patterns</li>
+    <li>Puzzles</li>
+    <li>Analytical Thinking</li>
+    <li>Logical Questions</li>
+</ul>
+
+<hr>
+
+<p>After learning the subjects, attend the practice test.</p>
+
+<a href="tests.html">Go to Practice Tests</a>
+
+<script>
+
+if (localStorage.getItem("loggedIn") !== "true") {
+    window.location.href = "signin.html";
+}
+
+document.getElementById("student").innerText =
+    localStorage.getItem("name") || "Student";
+
+function logout() {
+
+    localStorage.removeItem("loggedIn");
+
+    window.location.href = "signin.html";
+
+}
+
+</script>
+
+</body>
+</html>
